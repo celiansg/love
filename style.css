@@ -1,0 +1,192 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: #fff6f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Carte centrale */
+.container {
+    background: white;
+    padding: 40px 50px 50px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+    width: 500px;
+    z-index: 2;
+}
+
+.heart-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+/* Zone boutons */
+.buttons {
+    position: relative;
+    height: 120px;
+}
+
+/* Boutons */
+button {
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    position: absolute;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+    left: 80px;
+    top: 40px;
+}
+
+#noBtn {
+    background: #ffe1e7;
+    color: #ff4d6d;
+    left: 240px;
+    top: 40px;
+}
+
+/* Résultat */
+#result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+#result.hidden {
+    display: none;
+}
+
+#loveContent {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+#loveGif {
+    width: 220px;
+    border-radius: 15px;
+}
+
+#loveText h2 {
+    font-size: 32px;
+    color: #ff4d6d;
+}
+
+#loveText p {
+    font-size: 16px;
+    margin-top: 8px;
+}
+
+#seeLoveBtn {
+    position: static;
+    background: #ff4d6d;
+    color: white;
+    padding: 10px 22px;
+}
+
+/* ❤️ COEURS ANIMÉS */
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    color: #ff9aa2;
+    font-size: 14px;
+    opacity: 0.6;
+    animation: float 8s linear infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) scale(0.8);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+
+    .container {
+        width: 90%;
+        padding: 30px 20px 40px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .buttons {
+        height: 160px;
+    }
+
+    #yesBtn {
+        left: 10%;
+        top: 90px;
+        font-size: 16px;
+    }
+
+    #noBtn {
+        left: 55%;
+        top: 90px;
+        font-size: 16px;
+    }
+
+    #loveContent {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    #loveGif {
+        width: 220px;
+    }
+
+    #loveText h2 {
+        font-size: 28px;
+        text-align: center;
+    }
+
+    #loveText p {
+        font-size: 16px;
+        text-align: center;
+    }
+}
