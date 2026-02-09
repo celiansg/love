@@ -61,7 +61,10 @@ yesBtn.addEventListener("click", () => {
 
 // Bouton "Voir notre amour"
 seeLoveBtn.addEventListener("click", () => {
-    window.location.href = "amour.html";
+    window.open(
+        "https://www.youtube.com/watch?v=j0EysMKOeSg",
+        "_blank"
+    );
 });
 
 /* 💖 Coeurs animés en fond */

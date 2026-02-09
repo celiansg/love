@@ -4,50 +4,51 @@
     box-sizing: border-box;
 }
 
-body {
-    width: 100vw;
-    height: 100vh;
+html, body {
+    width: 100%;
+    height: 100%;
     overflow: hidden;
     font-family: Arial, sans-serif;
 }
 
-/* Vidéo plein écran */
-#bgVideo {
+/* Vidéo YouTube en fond */
+.youtube-bg {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    z-index: -2;
 }
 
-/* Bouton son */
-#soundBtn {
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    padding: 12px 22px;
-    font-size: 16px;
-    border-radius: 30px;
-    border: none;
-    background: rgba(255, 77, 109, 0.9);
+.youtube-bg iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 120vw;
+    height: 120vh;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* Overlay romantique */
+.overlay {
+    position: relative;
+    z-index: 1;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     color: white;
-    cursor: pointer;
-    transition: transform 0.2s, background 0.2s;
+    text-align: center;
+    padding: 20px;
 }
 
-#soundBtn:hover {
-    transform: scale(1.1);
-    background: rgba(255, 77, 109, 1);
+.overlay h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    margin-bottom: 15px;
 }
 
-@media (max-width: 768px) {
-
-    #soundBtn {
-        bottom: 18px;
-        right: 18px;
-        font-size: 14px;
-        padding: 10px 18px;
-    }
+.overlay p {
+    font-size: clamp(1.2rem, 3vw, 1.6rem);
 }
